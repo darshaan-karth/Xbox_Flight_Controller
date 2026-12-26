@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Drone PID Tuner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<h1>Drone PID Tuner</h1>
+
+
+
+<!-- ================= PID TUNING ================= -->
+
+<form method="POST">
+
+<h1>PID Tuning</h1>
+
+<!-- Roll Angle -->
+<h2>Roll Angle PID</h2>
+
+<label>Kp</label>
+<input type="number" step="0.01"
+name="roll_angle_kp"
+value="{{ pid.roll_angle_kp }}">
+
+<label>Ki</label>
+<input type="number" step="0.01"
+name="roll_angle_ki"
+value="{{ pid.roll_angle_ki }}">
+
+<label>Kd</label>
+<input type="number" step="0.01"
+name="roll_angle_kd"
+value="{{ pid.roll_angle_kd }}">
+
+
+<!-- Roll Rate -->
+<h2>Roll Rate PID</h2>
+
+<label>Kp</label>
+<input type="number" step="0.01"
+name="roll_rate_kp"
+value="{{ pid.roll_rate_kp }}">
+
+<label>Ki</label>
+<input type="number" step="0.01"
+name="roll_rate_ki"
+value="{{ pid.roll_rate_ki }}">
+
+<label>Kd</label>
+<input type="number" step="0.01"
+name="roll_rate_kd"
+value="{{ pid.roll_rate_kd }}">
+
+
+<hr>
+
+
+<!-- Pitch Angle -->
+<h2>Pitch Angle PID</h2>
+
+<label>Kp</label>
+<input type="number" step="0.01"
+name="pitch_angle_kp"
+value="{{ pid.pitch_angle_kp }}">
+
+<label>Ki</label>
+<input type="number" step="0.01"
+name="pitch_angle_ki"
+value="{{ pid.pitch_angle_ki }}">
+
+<label>Kd</label>
+<input type="number" step="0.01"
+name="pitch_angle_kd"
+value="{{ pid.pitch_angle_kd }}">
+
+
+<!-- Pitch Rate -->
+<h2>Pitch Rate PID</h2>
+
+<label>Kp</label>
+<input type="number" step="0.01"
+name="pitch_rate_kp"
+value="{{ pid.pitch_rate_kp }}">
+
+<label>Ki</label>
+<input type="number" step="0.01"
+name="pitch_rate_ki"
+value="{{ pid.pitch_rate_ki }}">
+
+<label>Kd</label>
+<input type="number" step="0.01"
+name="pitch_rate_kd"
+value="{{ pid.pitch_rate_kd }}">
+
+
+<hr>
+
+
+<!-- Yaw Rate -->
+<h2>Yaw Rate PID</h2>
+
+<label>Kp</label>
+<input type="number" step="0.01"
+name="yaw_rate_kp"
+value="{{ pid.yaw_rate_kp }}">
+
+<label>Ki</label>
+<input type="number" step="0.01"
+name="yaw_rate_ki"
+value="{{ pid.yaw_rate_ki }}">
+
+<label>Kd</label>
+<input type="number" step="0.01"
+name="yaw_rate_kd"
+value="{{ pid.yaw_rate_kd }}">
+
+<br><br>
+
+<button type="submit">
+Save PID
+</button>
+
+</form>
+
+
+
+
+
+<hr>
+
+
+
+
+
+<!-- ================= STATUS ================= -->
+
+
+<h1>Status</h1>
+
+
+<div class="angles">
+
+
+<div>
+
+Connection
+
+<br>
+
+<span class="angle-value" id="connection">
+OFFLINE
+</span>
+
+</div>
+
+
+
+<div>
+
+Drone State
+
+<br>
+
+<span class="angle-value" id="state">
+DISARMED
+</span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- ================= ATTITUDE ================= -->
+
+
+<h1>Attitude</h1>
+
+
+<div class="angles">
+
+
+<div>
+
+Roll
+
+<br>
+
+<span class="angle-value" id="roll">
+0.00
+</span>
+
+°
+
+</div>
+
+
+
+
+<div>
+
+Pitch
+
+<br>
+
+<span class="angle-value" id="pitch">
+0.00
+</span>
+
+°
+
+</div>
+
+
+
+
+<div>
+
+Yaw
+
+<br>
+
+<span class="angle-value" id="yaw">
+0.00
+</span>
+
+°
+
+</div>
+
+
+</div>
+
+
+<hr>
+
+<!-- ================= GYROSCOPE ================= -->
+
+<h1>Gyroscope</h1>
+
+<div class="angles">
+
+    <div>
+        Roll Rate
+        <br>
+        <span class="angle-value" id="gyroX">
+            0.00
+        </span>
+        °/s
+    </div>
+
+    <div>
+        Pitch Rate
+        <br>
+        <span class="angle-value" id="gyroY">
+            0.00
+        </span>
+        °/s
+    </div>
+
+    <div>
+        Yaw Rate
+        <br>
+        <span class="angle-value" id="gyroZ">
+            0.00
+        </span>
+        °/s
+    </div>
+
+</div>
+
+
+
+<!-- ================= MOTOR PWM ================= -->
+
+
+<h1>Motor PWM</h1>
+
+
+
+<div class="drone">
+
+
+
+<div class="motor front-left">
+
+<h3>FL</h3>
+
+<p id="frontLeft">
+1000
+</p>
+
+</div>
+
+
+
+
+<div class="motor front-right">
+
+<h3>FR</h3>
+
+<p id="frontRight">
+1000
+</p>
+
+</div>
+
+
+
+
+<div class="center">
+
+DRONE
+
+</div>
+
+
+
+
+
+<div class="motor back-left">
+
+<h3>BL</h3>
+
+<p id="backLeft">
+1000
+</p>
+
+</div>
+
+
+
+
+<div class="motor back-right">
+
+<h3>BR</h3>
+
+<p id="backRight">
+1000
+</p>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= TELEMETRY ================= -->
+
+
+<script>
+
+
+function updateTelemetry(){
+
+
+    fetch("/telemetry")
+
+
+    .then(response => response.json())
+
+
+    .then(data => {
+
+
+
+        // ================= CONNECTION =================
+
+
+        if(data.online)
+        {
+
+            document.getElementById("connection").innerHTML =
+            "ONLINE";
+
+        }
+
+        else
+        {
+
+            document.getElementById("connection").innerHTML =
+            "OFFLINE";
+
+        }
+
+
+
+
+
+
+        // ================= DRONE STATE =================
+
+
+        let stateText = "DISARMED";
+
+
+        if(data.state == 1)
+        {
+            stateText = "ARMED";
+        }
+
+        else if(data.state == 2)
+        {
+            stateText = "FAILSAFE";
+        }
+
+
+
+        document.getElementById("state").innerHTML =
+            stateText;
+
+
+
+
+
+
+
+        // ================= ATTITUDE =================
+
+
+        document.getElementById("roll").innerHTML =
+            data.roll.toFixed(2);
+
+
+
+        document.getElementById("pitch").innerHTML =
+            data.pitch.toFixed(2);
+
+
+
+        document.getElementById("yaw").innerHTML =
+            data.yaw.toFixed(2);
+
+        // ================= GYROSCOPE =================
+
+        document.getElementById("gyroX").innerHTML =
+            data.gyroX.toFixed(2);
+
+        document.getElementById("gyroY").innerHTML =
+            data.gyroY.toFixed(2);
+
+        document.getElementById("gyroZ").innerHTML =
+            data.gyroZ.toFixed(2);
+
+        // ================= MOTOR PWM =================
+
+
+        document.getElementById("frontLeft").innerHTML =
+            data.frontLeft;
+
+
+
+        document.getElementById("frontRight").innerHTML =
+            data.frontRight;
+
+
+
+        document.getElementById("backLeft").innerHTML =
+            data.backLeft;
+
+
+
+        document.getElementById("backRight").innerHTML =
+            data.backRight;
+
+
+
+    })
+
+
+    .catch(error => {
+
+
+        document.getElementById("connection").innerHTML =
+        "OFFLINE";
+
+
+        console.log(
+            "Telemetry error:",
+            error
+        );
+
+
+    });
+
+
+}
+
+
+
+
+// Update telemetry every 100 ms
+
+setInterval(
+    updateTelemetry,
+    100
+);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
